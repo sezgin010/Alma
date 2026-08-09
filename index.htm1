@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Armağan'ın Testi ⚽🐰</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    120deg,
+    #ff758c,
+    #ff7eb3,
+    #7afcff,
+    #b28dff,
+    #ffd166
+  );
+  background-size: 500% 500%;
+  animation: renk 10s ease infinite;
+}
+
+@keyframes renk {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  width: 92%;
+  max-width: 520px;
+  padding: 30px 25px;
+  text-align: center;
+  background: rgba(255,255,255,.95);
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  position: relative;
+  z-index: 10;
+}
+
+h1 {
+  color: #ff3f7f;
+  margin-bottom: 10px;
+}
+
+#progress {
+  color: #777;
+  margin-bottom: 20px;
+}
+
+#question {
+  color: #333;
+  margin-bottom: 22px;
+}
+
+.options {
+  display: grid;
+  gap: 12px;
+}
+
+.option {
+  border: none;
+  padding: 15px;
+  border-radius: 16px;
+  background: linear-gradient(90deg,#ff4f81,#ff9a9e);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.option:hover {
+  transform: scale(1.04);
+}
+
+#result {
+  margin-top: 18px;
+  min-height: 25px;
+  font-weight: bold;
+}
+
+.rabbit {
+  position: fixed;
+  font-size: 55px;
+  z-index: 2;
+  animation: hop 4s ease-in-out infinite;
+}
+
+.rabbit.one {
+  left: 5%;
+  bottom: 8%;
+}
+
+.rabbit.two {
+  right: 5%;
+  top: 8%;
+  animation-delay: 2s;
+}
+
+@keyframes hop {
+  0%,100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-25px);
+  }
+}
+
+.heart {
+  position: fixed;
+  color: white;
+  font-size: 28px;
+  animation: float 7s linear infinite;
+  z-index: 1;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+.final {
+  color: #ff3f7f;
+  font-size: 32px;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="rabbit one">🐰</div>
+<div class="rabbit two">🐰</div>
+
+<div class="heart" style="left:8%;animation-delay:0s;">♡</div>
+<div class="heart" style="left:25%;animation-delay:2s;">♡</div>
+<div class="heart" style="left:45%;animation-delay:4s;">♡</div>
+<div class="heart" style="left:65%;animation-delay:1s;">♡</div>
+<div class="heart" style="left:85%;animation-delay:3s;">♡</div>
+
+<div class="container" id="container">
+
+  <h1>⚽ Armağan'ın Testi ⚽</h1>
+
+  <div id="progress">Soru 1 / 2</div>
+
+  <h2 id="question"></h2>
+
+  <div class="options" id="options"></div>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+  {
+    question: "⚽ Armağan'ın en sevdiği futbolcu kim?",
+    options: [
+      "Messi",
+      "Ronaldo",
+      "Şeytan Rıdvan 😈⚽",
+      "Mbappé"
+    ],
+    answer: "Şeytan Rıdvan 😈⚽"
+  },
+
+  {
+    question: "🐱 Armağan'ın en sevdiği kedi hangisi?",
+    options: [
+      "Siyah kedi 🐈‍⬛",
+      "Beyaz kedi 🤍",
+      "Volkswagen kedi 😹",
+      "Turuncu kedi 🐈"
+    ],
+    answer: "Volkswagen kedi 😹"
+  }
+
+];
+
+let current = 0;
+
+const questionEl =
+  document.getElementById("question");
+
+const optionsEl =
+  document.getElementById("options");
+
+const progressEl =
+  document.getElementById("progress");
+
+const resultEl =
+  document.getElementById("result");
+
+
+function showQuestion() {
+
+  const q = questions[current];
+
+  questionEl.textContent = q.question;
+
+  progressEl.textContent =
+    `Soru ${current + 1} / ${questions.length}`;
+
+  resultEl.textContent = "";
+
+  optionsEl.innerHTML = "";
+
+  q.options.forEach(option => {
+
+    const button =
+      document.createElement("button");
+
+    button.className = "option";
+
+    button.textContent = option;
+
+    button.onclick = () =>
+      checkAnswer(option);
+
+    optionsEl.appendChild(button);
+
+  });
+}
+
+
+function checkAnswer(selected) {
+
+  const correct =
+    questions[current].answer;
+
+  if (selected === correct) {
+
+    resultEl.style.color = "green";
+
+    resultEl.textContent =
+      "DOĞRUUU! 🎉❤️";
+
+    setTimeout(() => {
+
+      current++;
+
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        finalScreen();
+      }
+
+    }, 900);
+
+  } else {
+
+    resultEl.style.color = "#ff1744";
+
+    resultEl.textContent =
+      "YANLIŞ 😏 Tekrar dene!";
+
+  }
+}
+
+
+function speak(text) {
+
+  if (!("speechSynthesis" in window))
+    return;
+
+  speechSynthesis.cancel();
+
+  const voice =
+    new SpeechSynthesisUtterance(text);
+
+  voice.lang = "tr-TR";
+  voice.rate = 0.85;
+  voice.pitch = 1.1;
+  voice.volume = 1;
+
+  speechSynthesis.speak(voice);
+}
+
+
+function finalScreen() {
+
+  document.getElementById("container").innerHTML = `
+
+    <div style="font-size:55px;">
+      ⚽🏆
+    </div>
+
+    <h1 class="final">
+      TEST BİTTİ! ❤️
+    </h1>
+
+    <p style="font-size:20px;margin-top:20px;">
+      Tebrikler Armağan! 🐰🤍
+    </p>
+
+  `;
+
+  setTimeout(() => {
+
+    speak("Satırrrr vurduuuu! GOOOOOL!");
+
+  }, 700);
+
+  setTimeout(() => {
+
+    speak("Sezgin seni seviyor");
+
+  }, 3000);
+
+}
+
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
